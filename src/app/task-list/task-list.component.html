@@ -1,0 +1,122 @@
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            <i class="bi bi-list-check"></i> Gestionnaire de Tâches
+          </h3>
+        </div>
+        
+        <div class="card-body">
+          <!-- Formulaire d'ajout -->
+          <div class="mb-4 p-3 border rounded">
+            <h5>Ajouter une nouvelle tâche</h5>
+            <div class="row">
+              <div class="col-md-6">
+                <input 
+                  type="text" 
+                  class="form-control mb-2" 
+                  placeholder="Titre de la tâche"
+                  [(ngModel)]="newTask.title"
+                  (keyup.enter)="addTask()"
+                >
+              </div>
+              <div class="col-md-6">
+                <input 
+                  type="text" 
+                  class="form-control mb-2" 
+                  placeholder="Description"
+                  [(ngModel)]="newTask.description"
+                  (keyup.enter)="addTask()"
+                >
+              </div>
+            </div>
+            <button class="btn btn-success" (click)="addTask()">
+              <i class="bi bi-plus-circle"></i> Ajouter
+            </button>
+          </div>
+
+          <!-- Filtres -->
+          <div class="mb-3">
+            <div class="btn-group" role="group">
+              <button 
+                class="btn btn-outline-primary" 
+                [class.active]="filter === 'all'"
+                (click)="filter = 'all'"
+              >
+                Toutes ({{taskCounts.total}})
+              </button>
+              <button 
+                class="btn btn-outline-success" 
+                [class.active]="filter === 'completed'"
+                (click)="filter = 'completed'"
+              >
+                Complétées ({{taskCounts.completed}})
+              </button>
+              <button 
+                class="btn btn-outline-warning" 
+                [class.active]="filter === 'pending'"
+                (click)="filter = 'pending'"
+              >
+                En attente ({{taskCounts.pending}})
+              </button>
+            </div>
+          </div>
+
+          <!-- Liste des tâches -->
+          <div class="list-group">
+            <div *ngFor="let task of filteredTasks" class="list-group-item">
+              <div class="d-flex justify-content-between align-items-center">
+                <div>
+                  <input 
+                    type="checkbox" 
+                    class="form-check-input me-2"
+                    [checked]="task.completed"
+                    (change)="toggleTask(task)"
+                  >
+                  <span 
+                    [class.text-decoration-line-through]="task.completed"
+                    [class.text-muted]="task.completed"
+                  >
+                    <strong>{{task.title}}</strong>
+                    <small class="text-muted d-block">{{task.description}}</small>
+                    <small class="text-muted">
+                      Créé le: {{task.createdAt | date:'dd/MM/yyyy HH:mm'}}
+                    </small>
+                  </span>
+                </div>
+                <button 
+                  class="btn btn-danger btn-sm"
+                  (click)="deleteTask(task.id!)"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Message si vide -->
+          <div *ngIf="filteredTasks.length === 0" class="alert alert-info mt-3">
+            Aucune tâche trouvée.
+          </div>
+        </div>
+
+        <!-- Statistiques -->
+        <div class="card-footer">
+          <div class="row text-center">
+            <div class="col-4">
+              <span class="badge bg-primary">Total: {{taskCounts.total}}</span>
+            </div>
+            <div class="col-4">
+              <span class="badge bg-success">Complétées: {{taskCounts.completed}}</span>
+            </div>
+            <div class="col-4">
+              <span class="badge bg-warning">En attente: {{taskCounts.pending}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
